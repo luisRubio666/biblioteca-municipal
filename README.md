@@ -7,5 +7,5 @@ DSY1102 Programación Orientada a Objetos (Duoc UC).
 ## Integrantes
 
 - Luis Rubio
--
+- Alexa Espinoza
 -
