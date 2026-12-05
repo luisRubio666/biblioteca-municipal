@@ -8,4 +8,4 @@ DSY1102 Programación Orientada a Objetos (Duoc UC).
 
 - Luis Rubio
 - Alexa Espinoza
--
+- Fernanda Valenzuela 
