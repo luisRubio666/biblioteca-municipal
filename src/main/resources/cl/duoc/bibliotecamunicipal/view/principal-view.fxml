@@ -1,16 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.bibliotecamunicipal.controller.PrincipalController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" />
-</VBox>
+<BorderPane minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.bibliotecamunicipal.controller.PrincipalController">
+   <top>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+         </padding>
+         <children>
+            <Label text="Control de Préstamos - Biblioteca Municipal">
+               <font>
+                  <Font name="System Bold Italic" size="18.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+               <children>
+                  <Label text="Préstamos registrados:">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Label fx:id="lblTotalPrestamos" text="0">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font></Label>
+                  <Label text="Total a cobrar:">
+                     <HBox.margin>
+                        <Insets left="60.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblTotalCobrar" text="0">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font></Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+               <children>
+                  <TextField fx:id="txtBuscar" minWidth="160.0" prefWidth="250.0" promptText="Buscar por codigo, rut o nombre socio" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <ComboBox fx:id="cmbFiltrarTipo" minWidth="150.0" prefWidth="190.0" promptText="Filtrar por tipo " />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TableView fx:id="tblPrestamos" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <columns>
+          <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
+            <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Titulo" />
+            <TableColumn fx:id="colDetalle" prefWidth="75.0" text="Detalle" />
+            <TableColumn fx:id="colNombreSocio" prefWidth="75.0" text="Nombre socio" />
+            <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
+            <TableColumn fx:id="colCosto" prefWidth="75.0" text="Costo" />
+            <TableColumn fx:id="colMulta" prefWidth="75.0" text="Multa" />
+            <TableColumn fx:id="colTotal" prefWidth="75.0" text="Total" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </center>
+   <bottom>
+      <VBox spacing="6.0">
+         <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
+            <children>
+               <Button fx:id="btnRegistrarPrestamo" mnemonicParsing="false" text="Registrar prestamo" />
+               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" text="Registrar socio" />
+               <Button fx:id="btnEditar" mnemonicParsing="false" prefWidth="100.0" text="Editar" />
+               <Button fx:id="btnEliminar" mnemonicParsing="false" prefWidth="100.0" text="Eliminar" />
+               <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" prefWidth="110.0" text="Avanzar estado" />
+               <Button fx:id="btnRenovar" mnemonicParsing="false" prefWidth="100.0" text="Renovar" />
+            </children>
+            <padding>
+               <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+            </padding>
+            <BorderPane.margin>
+               <Insets left="10.0" right="10.0" top="12.0" />
+            </BorderPane.margin>
+         </HBox>
+         <Label fx:id="lblMensaje" text="Ingrese datos ">
+            <VBox.margin>
+               <Insets bottom="10.0" left="10.0" />
+            </VBox.margin>
+            <padding>
+               <Insets bottom="8.0" left="16.0" right="16.0" />
+            </padding></Label>
+      </VBox>
+
+   </bottom>
+</BorderPane>
