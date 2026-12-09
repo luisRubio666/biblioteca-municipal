@@ -1,14 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cl.duoc.bibliotecamunicipal.controller.FormularioPrestamoController"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox spacing="14.0" prefWidth="520.0"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.bibliotecamunicipal.controller.FormularioPrestamoController">
+    <padding>
+        <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+    </padding>
 
-</AnchorPane>
+    <Label fx:id="lblTituloFormulario" text="Registrar Nuevo Préstamo"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <!-- Datos generales del préstamo -->
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="140.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Tipo de material:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo..." maxWidth="Infinity"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: PR-001"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Título:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitulo" promptText="Título del material"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Año publicación:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnio" promptText="Ej: 2024"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Días de préstamo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDias" promptText="Ej: 7"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Socio:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <HBox spacing="8.0" GridPane.rowIndex="5" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbSocio" promptText="Seleccione socio..." maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnNuevoSocio" text="+ Nuevo" onAction="#onNuevoSocio"/>
+        </HBox>
+    </GridPane>
+
+    <!-- Panel específico: Libro -->
+    <TitledPane fx:id="panelLibro" text="Datos de Libro" collapsible="false" disable="true">
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="N° de páginas:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtLibroPaginas" promptText="Ej: 320"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Género:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbLibroGenero" promptText="Seleccione género..." maxWidth="Infinity"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Panel específico: Revista -->
+    <TitledPane fx:id="panelRevista" text="Datos de Revista" collapsible="false" disable="true">
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="N° de edición:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRevistaEdicion" promptText="Ej: 45"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Periodicidad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbRevistaPeriodicidad" promptText="Seleccione periodicidad..." maxWidth="Infinity"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Panel específico: Tesis -->
+    <TitledPane fx:id="panelTesis" text="Datos de Tesis" collapsible="false" disable="true">
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Nivel académico:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTesisNivel" promptText="Seleccione nivel..." maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="N° de páginas:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTesisPaginas" promptText="Ej: 150"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Botones de acción -->
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" prefWidth="95.0"/>
+        <Button text="Guardar" onAction="#onGuardar" defaultButton="true" prefWidth="95.0"
+                style="-fx-font-weight: bold;"/>
+    </HBox>
+</VBox>
