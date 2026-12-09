@@ -6,8 +6,8 @@ import java.sql.SQLException;
 
 public class ConexionBD {
     private static final String URL = "jdbc:mysql://localhost:3306/TU_CLAVE_AQUIicipal";
-    private static final String USUARIO = "room";
-    private static final String CLAVE = "";
+    private static final String USUARIO = "TU_CLAVE_AQUI";
+    private static final String CLAVE = "TU_PASSWORD_AQUI"; // Reemplaza con tu clave local sin subirla si es sensible
 
     private ConexionBD() {
     }
