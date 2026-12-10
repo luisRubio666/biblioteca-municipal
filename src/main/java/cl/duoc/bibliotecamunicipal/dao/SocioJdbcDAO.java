@@ -76,5 +76,51 @@ public class SocioJdbcDAO implements SocioDAO {
             throw new PersistenciaException("Error al listar los socios: " + e.getMessage(), e);
         }
     }
+
+    @Override
+    public void actualizar(Socio socio) throws PersistenciaException {
+        if (socio == null) {
+            throw new PersistenciaException("El socio no puede ser nulo.");
+        }
+        String sql = "UPDATE socio SET nombre = ?, telefono = ? WHERE rut = ?";
+
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, socio.getNombre());
+            ps.setString(2, socio.getTelefono());
+            ps.setString(3, socio.getRut());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró un socio con RUT " + socio.getRut() + " para actualizar.");
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar el socio en la base de datos: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void eliminar(String rut) throws PersistenciaException {
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new PersistenciaException("El RUT del socio no puede estar vacío.");
+        }
+        String sql = "DELETE FROM socio WHERE rut = ?";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, rut);
+
+            int filas = stmt.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró un socio con RUT " + rut + " para eliminar.");
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar el socio en la base de datos: " + e.getMessage(), e);
+        }
+    }
 }
 

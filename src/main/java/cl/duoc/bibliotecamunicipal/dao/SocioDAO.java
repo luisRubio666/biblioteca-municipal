@@ -9,5 +9,8 @@ public interface SocioDAO {
         throws PersistenciaException;
     List<Socio> listar()
         throws PersistenciaException;
+    void actualizar (Socio socio) throws PersistenciaException;
+    void eliminar (String rut) throws PersistenciaException;
+
 
 }
