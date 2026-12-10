@@ -41,7 +41,7 @@ public class PrestamoTesis extends Prestamo{
 
     @Override
     public String getTipo() {
-        return "";
+        return TIPO;
     }
 
     @Override
