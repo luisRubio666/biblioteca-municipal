@@ -50,7 +50,7 @@ public class PrestamoLibro extends Prestamo implements Renovable{
 
     @Override
     public String getTipo() {
-        return "";
+        return TIPO;
     }
 
     @Override

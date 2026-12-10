@@ -12,10 +12,10 @@ public interface PrestamoDAO {
     List<Prestamo> listar()
             throws PersistenciaException;
 
-    boolean actualizar(Prestamo prestamo)
+    void actualizar(Prestamo prestamo)
             throws PersistenciaException;
 
-    boolean eliminar(String codigo)
+    void eliminar(String codigo)
             throws PersistenciaException;
 
     List<Prestamo> buscarPorSocio(String rut)
