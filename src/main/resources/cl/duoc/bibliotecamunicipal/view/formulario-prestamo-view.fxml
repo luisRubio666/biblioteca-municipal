@@ -102,8 +102,8 @@
 
     <!-- Botones de acción -->
     <HBox spacing="10.0" alignment="CENTER_RIGHT">
-        <Button text="Cancelar" onAction="#onCancelar" prefWidth="95.0"/>
-        <Button text="Guardar" onAction="#onGuardar" defaultButton="true" prefWidth="95.0"
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" prefWidth="95.0"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" defaultButton="true" prefWidth="95.0"
                 style="-fx-font-weight: bold;"/>
     </HBox>
 </VBox>

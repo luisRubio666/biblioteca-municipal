@@ -110,7 +110,68 @@ public class FormularioPrestamoController {
         }
     }
 
+    @FXML
+    private void onGuardar() {
+        if (!validarFormulario()) {
+            return;
+        }
+        // construir objeto Prestamo según tipo y persistir mediante PrestamoRepository
+        cerrarVentana();
+    }
+
+    @FXML
+    private void onCancelar() {
+        cerrarVentana();
+    }
+
     // --- Métodos de apoyo ---
+
+    private boolean validarFormulario() {
+        if (txtCodigo.getText() == null || txtCodigo.getText().trim().isEmpty()
+                || txtTitulo.getText() == null || txtTitulo.getText().trim().isEmpty()
+                || txtAnio.getText() == null || txtAnio.getText().trim().isEmpty()
+                || txtDias.getText() == null || txtDias.getText().trim().isEmpty()
+                || cmbTipo.getValue() == null
+                || cmbSocio.getValue() == null) {
+            mostrarMensaje("Complete todos los campos obligatorios del préstamo.");
+            return false;
+        }
+
+        try {
+            Integer.parseInt(txtAnio.getText().trim());
+            int dias = Integer.parseInt(txtDias.getText().trim());
+            if (dias <= 0) {
+                mostrarMensaje("Los días de préstamo deben ser mayores a cero.");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            mostrarMensaje("El año de publicación y los días deben ser valores numéricos.");
+            return false;
+        }
+
+        String tipo = cmbTipo.getValue();
+        if ("Libro".equals(tipo)) {
+            if (txtLibroPaginas.getText() == null || txtLibroPaginas.getText().trim().isEmpty()
+                    || cmbLibroGenero.getValue() == null) {
+                mostrarMensaje("Complete los datos específicos del libro.");
+                return false;
+            }
+        } else if ("Revista".equals(tipo)) {
+            if (txtRevistaEdicion.getText() == null || txtRevistaEdicion.getText().trim().isEmpty()
+                    || cmbRevistaPeriodicidad.getValue() == null) {
+                mostrarMensaje("Complete los datos específicos de la revista.");
+                return false;
+            }
+        } else if ("Tesis".equals(tipo)) {
+            if (cmbTesisNivel.getValue() == null
+                    || txtTesisPaginas.getText() == null || txtTesisPaginas.getText().trim().isEmpty()) {
+                mostrarMensaje("Complete los datos específicos de la tesis.");
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     private void cargarSocios() {
         // cargar lista de socios disponibles desde el repositorio cuando esté implementado
@@ -120,6 +181,11 @@ public class FormularioPrestamoController {
         panelLibro.setDisable(!"Libro".equals(tipo));
         panelRevista.setDisable(!"Revista".equals(tipo));
         panelTesis.setDisable(!"Tesis".equals(tipo));
+    }
+
+    private void cerrarVentana() {
+        Stage stage = (Stage) btnCancelar.getScene().getWindow();
+        stage.close();
     }
 
     private void mostrarMensaje(String mensaje) {
