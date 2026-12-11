@@ -5,17 +5,20 @@ import java.util.List;
 
 public class PrestamoTesis extends Prestamo{
     public static final String TIPO = "Tesis";
+    public static final double COSTO_BASE_DIA = 600;
+    private static final double RECARGO_DOCTORADO = 1000;
+    private static final double MONTO_MULTA_DIA = 1000;
+    public static final String NIVEL_DOCTORADO = "Doctorado";
 
     private String nivel;
     private int paginas;
 
     public static final List<String> NIVELES = List.of ("Doctorado", "Pregrado", "Magíster");
-
     public PrestamoTesis(String codigo, String titulo, int anioPublicacion, LocalDate fechaPrestamo,
                          int diasPrestamo, String estado, Socio socio, String nivel, int paginas) {
         super(codigo, titulo, anioPublicacion, fechaPrestamo, diasPrestamo, estado, socio);
-        this.nivel = nivel;
-        this.paginas = paginas;
+        setNivel(nivel);
+        setPaginas(paginas);
     }
 
     public String getNivel() {
@@ -23,6 +26,9 @@ public class PrestamoTesis extends Prestamo{
     }
 
     public void setNivel(String nivel) {
+        if (nivel == null || !NIVELES.contains(nivel)) {
+            throw new IllegalArgumentException("Nivel inválido. Debe ser uno de: " + NIVELES);
+        }
         this.nivel = nivel;
     }
 
@@ -31,12 +37,19 @@ public class PrestamoTesis extends Prestamo{
     }
 
     public void setPaginas(int paginas) {
+        if (paginas < 1 || paginas > 1000) {
+            throw new IllegalArgumentException("Las páginas de la tesis deben estar entre 1 y 1000.");
+        }
         this.paginas = paginas;
     }
 
     @Override
     public double calcularCosto() {
-        return 0;
+        double costo = getDiasPrestamo() * COSTO_BASE_DIA;
+        if (NIVEL_DOCTORADO.equals(nivel)) {
+            costo = costo + RECARGO_DOCTORADO;
+        }
+        return costo;
     }
 
     @Override
@@ -46,6 +59,11 @@ public class PrestamoTesis extends Prestamo{
 
     @Override
     public String getDetalle() {
-        return "";
+        return nivel + ", " + paginas + " páginas";
+    }
+
+    @Override
+    public double calcularMulta() {
+        return getDiasAtraso() * MONTO_MULTA_DIA;
     }
 }

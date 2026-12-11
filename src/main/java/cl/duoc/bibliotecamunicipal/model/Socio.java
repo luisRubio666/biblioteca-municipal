@@ -6,13 +6,24 @@ public class Socio {
     private String telefono;
 
     public Socio(String rut, String nombre, String telefono) {
-        this.rut = rut;
-        this.nombre = nombre;
-        this.telefono = telefono;
+        this.rut = validarRut(rut);
+        setNombre(nombre);
+        setTelefono(telefono);
     }
 
     public String getRut() {
         return rut;
+    }
+
+    private String validarRut(String rut) {
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT no puede ser nulo ni estar vacío.");
+        }
+        String rutLimpio = rut.trim();
+        if (!rutLimpio.matches("^\\d{7,8}-[\\dkK]$")) {
+            throw new IllegalArgumentException("El RUT debe tener el formato 12345678-9.");
+        }
+        return rutLimpio;
     }
 
     public String getNombre() {
@@ -20,7 +31,14 @@ public class Socio {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede ser nulo ni estar vacío.");
+        }
+        String nombreLimpio = nombre.trim();
+        if (nombreLimpio.length() < 2 || nombreLimpio.length() > 60) {
+            throw new IllegalArgumentException("El nombre debe tener entre 2 y 60 caracteres.");
+        }
+        this.nombre = nombreLimpio;
     }
 
     public String getTelefono() {
@@ -28,7 +46,10 @@ public class Socio {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || !telefono.trim().matches("^\\d{9}$")) {
+            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
+        }
+        this.telefono = telefono.trim();
     }
 
     @Override
