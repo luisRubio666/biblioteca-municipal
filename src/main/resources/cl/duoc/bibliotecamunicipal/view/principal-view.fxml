@@ -85,7 +85,7 @@
          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
             <children>
                <Button fx:id="btnRegistrarPrestamo" mnemonicParsing="false" text="Registrar prestamo" />
-               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" text="Registrar socio" />
+               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" onAction="#onRegistrarSocio" text="Registrar socio" />
                <Button fx:id="btnEditar" mnemonicParsing="false" prefWidth="100.0" text="Editar" />
                <Button fx:id="btnEliminar" mnemonicParsing="false" prefWidth="100.0" text="Eliminar" />
                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
