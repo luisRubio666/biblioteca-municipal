@@ -65,9 +65,8 @@ public class SocioRepository {
         }
 
         List<Prestamo> prestamosSocio = prestamoDAO.buscarPorSocio(rut);
-        boolean tieneActivos = prestamosSocio.stream().anyMatch(p -> !p.isEstadoFinal());
-        if (tieneActivos) {
-            throw new IllegalStateException("No se puede eliminar el socio porque tiene préstamos activos sin devolver.");
+        if (!prestamosSocio.isEmpty()) {
+            throw new IllegalStateException("No se puede eliminar el socio porque tiene historial de préstamos registrados.");
         }
 
         socioDAO.eliminar(rut);
