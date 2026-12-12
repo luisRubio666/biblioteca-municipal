@@ -1,142 +1,313 @@
 package cl.duoc.bibliotecamunicipal.controller;
 
+import cl.duoc.bibliotecamunicipal.dao.PersistenciaException;
+import cl.duoc.bibliotecamunicipal.dao.PrestamoDAO;
+// TODO: Importa tu implementación real del DAO, por ejemplo:
+// import cl.duoc.bibliotecamunicipal.dao.PrestamoDAOImpl;
+import cl.duoc.bibliotecamunicipal.dao.PrestamoJdbcDAO;
 import cl.duoc.bibliotecamunicipal.model.Prestamo;
+import cl.duoc.bibliotecamunicipal.repository.PrestamoRepository;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+
 public class PrincipalController {
 
-    @FXML
-    private Button btnAvanzarEstado;
+    @FXML private Button btnAvanzarEstado;
+    @FXML private Button btnEditar;
+    @FXML private Button btnEliminar;
+    @FXML private Button btnRegistrarPrestamo;
+    @FXML private Button btnRegistrarSocio;
+    @FXML private Button btnRenovar;
+    @FXML private ComboBox<String> cmbFiltrarTipo;
 
-    @FXML
-    private Button btnEditar;
+    @FXML private TableColumn<Prestamo, String> colCodigo;
+    @FXML private TableColumn<Prestamo, Double> colCosto;
+    @FXML private TableColumn<Prestamo, String> colFechaPrestamo;
+    @FXML private TableColumn<Prestamo, String> colEstado;
+    @FXML private TableColumn<Prestamo, Double> colMulta;
+    @FXML private TableColumn<Prestamo, String> colNombreSocio;
+    @FXML private TableColumn<Prestamo, String> colTipo;
+    @FXML private TableColumn<Prestamo, String> colTitulo;
+    @FXML private TableColumn<Prestamo, String> colTotal;
 
-    @FXML
-    private Button btnEliminar;
+    @FXML private Label lblTotalCobrar;
+    @FXML private Label lblTotalPrestamos;
+    @FXML private TextField txtBuscar;
+    @FXML private TableView<Prestamo> tblPrestamos;
 
-    @FXML
-    private Button btnRegistrarPrestamo;
+    private static final Locale LOCALE_CL = new Locale("es", "CL");
+    private final NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(LOCALE_CL);
+
+    private final ObservableList<Prestamo> listaPrestamos = FXCollections.observableArrayList();
+    private FilteredList<Prestamo> listaFiltrada;
 
 
-    @FXML
-    private Button btnRegistrarSocio;
+    private final PrestamoRepository prestamoRepository;
 
-    @FXML
-    private Button btnRenovar;
+    public PrincipalController() {
 
-    @FXML
-    private ComboBox<String> cmbFiltrarTipo;
+        PrestamoDAO daoReal = new PrestamoJdbcDAO();
+        this.prestamoRepository = new PrestamoRepository(daoReal);
 
-    @FXML
-    private TableColumn<Prestamo, String> colCodigo;
-
-    @FXML
-    private TableColumn<Prestamo, Double> colCosto;
-
-    @FXML
-    private TableColumn<Prestamo, String> colDetalle;
-
-    @FXML
-    private TableColumn<Prestamo, String> colEstado;
-
-    @FXML
-    private TableColumn<Prestamo, Double> colMulta;
-
-    @FXML
-    private TableColumn<Prestamo, String> colNombreSocio;
-
-    @FXML
-    private TableColumn<Prestamo, String> colTipo;
-
-    @FXML
-    private TableColumn<Prestamo, String> colTitulo;
-
-    @FXML
-    private TableColumn<Prestamo, String> colTotal;
-
-    @FXML
-    private Label lblTotalCobrar;
-
-    @FXML
-    private Label lblTotalPrestamos;
-
-    @FXML
-    private TableView<?> tblPrestamos;
-
-    @FXML
-    private TextField txtBuscar;
+    }
 
     @FXML
     private void initialize() {
-        //  configurar columnas, filtros y estado inicial de la vista
+        configurarColumnas();
+        listaFiltrada = new FilteredList<>(listaPrestamos, p -> true);
+        tblPrestamos.setItems(listaFiltrada);
+        configurarFiltros();
+        cargarPrestamos();
     }
 
     // --- Acciones de navegación y operaciones ---
 
     @FXML
     private void onRegistrarPrestamo() {
-        //  abrir vista formulario-prestamo
+        abrirModal("/cl/duoc/bibliotecamunicipal/view/formulario-prestamo-view.fxml", "Registrar Préstamo", null);
+        cargarPrestamos();
     }
 
     @FXML
     private void onRegistrarSocio() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/bibliotecamunicipal/view/formulario-socio-view.fxml"));
-            Parent root = loader.load();
-
-            Stage modal = new Stage();
-            modal.setTitle("Registrar Nuevo Socio");
-            modal.initModality(Modality.APPLICATION_MODAL);
-            modal.initOwner(btnRegistrarSocio.getScene().getWindow());
-            modal.setScene(new Scene(root));
-            modal.showAndWait();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        abrirModal("/cl/duoc/bibliotecamunicipal/view/formulario-socio-view.fxml", "Registrar Socio", null);
     }
-
 
     @FXML
     private void onEditar() {
-        //  editar el préstamo seleccionado
+        Prestamo seleccionado = obtenerPrestamoSeleccionado();
+        if (seleccionado == null) {
+            return;
+        }
+        if (seleccionado.isEstadoFinal()) {
+            mostrarAlerta("Operación no permitida", "Un préstamo devuelto no puede editarse.");
+            return;
+        }
+        abrirModal("/cl/duoc/bibliotecamunicipal/view/formulario-prestamo-view.fxml", "Editar Préstamo", seleccionado);
+        cargarPrestamos();
     }
 
     @FXML
     private void onEliminar() {
-        // eliminar el préstamo seleccionado
+        Prestamo seleccionado = obtenerPrestamoSeleccionado();
+        if (seleccionado == null) {
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Deseas eliminar el préstamo " + seleccionado.getCodigo() + "?");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                prestamoRepository.eliminarPrestamo(seleccionado.getCodigo());
+                cargarPrestamos();
+                mostrarMensaje("Préstamo eliminado correctamente.");
+            } catch (Exception e) {
+                mostrarAlerta("Error al eliminar", e.getMessage());
+            }
+        }
     }
 
     @FXML
     private void onAvanzarEstado() {
-        //  avanzar el estado del préstamo seleccionado
+        Prestamo seleccionado = obtenerPrestamoSeleccionado();
+        if (seleccionado == null) {
+            return;
+        }
+
+        try {
+            prestamoRepository.avanzarEstado(seleccionado.getCodigo());
+            cargarPrestamos();
+            mostrarMensaje("Estado del préstamo actualizado correctamente.");
+        } catch (Exception e) {
+            mostrarAlerta("Error al avanzar estado", e.getMessage());
+        }
     }
 
     @FXML
     private void onRenovar() {
-        // renovar el préstamo seleccionado
+        Prestamo seleccionado = obtenerPrestamoSeleccionado();
+        if (seleccionado == null) {
+            return;
+        }
+
+        try {
+            prestamoRepository.renovarPrestamo(seleccionado.getCodigo());
+            cargarPrestamos();
+            mostrarMensaje("Préstamo renovado correctamente.");
+        } catch (Exception e) {
+            mostrarAlerta("Error al renovar", e.getMessage());
+        }
     }
 
     // --- Métodos de apoyo ---
 
+    private void configurarColumnas() {
+        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colTitulo.setCellValueFactory(new PropertyValueFactory<>("titulo"));
+        colFechaPrestamo.setCellValueFactory(cellData -> {
+            LocalDate fecha = cellData.getValue().getFechaPrestamo();
+            String texto = (fecha != null) ? fecha.format(formatoFecha) : "-";
+            return new SimpleStringProperty(texto);
+        });
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+
+        // Manejo seguro de nombreSocio (por si está en el objeto Socio o directo en Prestamo)
+        colNombreSocio.setCellValueFactory(cellData -> {
+            Prestamo p = cellData.getValue();
+            String nombre = (p.getSocio() != null) ? p.getSocio().getNombre() : "";
+            return new SimpleStringProperty(nombre);
+        });
+
+        // Cálculo dinámico usando las reglas de descuento (R4) del repositorio
+        colCosto.setCellValueFactory(cellData -> {
+            double costo = prestamoRepository.obtenerCosto(cellData.getValue(), listaPrestamos);
+            return new SimpleDoubleProperty(costo).asObject();
+        });
+
+        colMulta.setCellValueFactory(cellData -> {
+            double multa = cellData.getValue().calcularMulta();
+            return new SimpleDoubleProperty(multa).asObject();
+        });
+
+        colTotal.setCellValueFactory(cellData -> {
+            double total = prestamoRepository.obtenerTotal(cellData.getValue(), listaPrestamos);
+            return new SimpleStringProperty(formatoMoneda.format(total));
+        });
+    }
+
+    private void configurarFiltros() {
+        cmbFiltrarTipo.setItems(FXCollections.observableArrayList("Todos", "Libro", "Revista", "Tesis"));
+        cmbFiltrarTipo.getSelectionModel().selectFirst();
+
+        cmbFiltrarTipo.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+        txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+    }
+
+    private void cargarPrestamos() {
+        listaPrestamos.clear();
+        try {
+            List<Prestamo> desdeBD = prestamoRepository.listarTodos();
+            if (desdeBD != null) {
+                listaPrestamos.addAll(desdeBD);
+            }
+            tblPrestamos.refresh();
+        } catch (Exception e) {
+            mostrarAlerta("Error al cargar préstamos", e.getMessage());
+        }
+        aplicarFiltros();
+    }
+
+    private void aplicarFiltros() {
+        String tipoSeleccionado = cmbFiltrarTipo.getValue();
+        String textoBusqueda = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase(LOCALE_CL);
+
+        listaFiltrada.setPredicate(prestamo -> {
+            boolean coincideTipo = (tipoSeleccionado == null || "Todos".equalsIgnoreCase(tipoSeleccionado))
+                    || prestamo.getTipo().equalsIgnoreCase(tipoSeleccionado);
+
+            if (!coincideTipo) {
+                return false;
+            }
+
+            if (textoBusqueda.isEmpty()) {
+                return true;
+            }
+
+            String codigo = prestamo.getCodigo() != null ? prestamo.getCodigo().toLowerCase(LOCALE_CL) : "";
+            String titulo = prestamo.getTitulo() != null ? prestamo.getTitulo().toLowerCase(LOCALE_CL) : "";
+            String socio = (prestamo.getSocio() != null && prestamo.getSocio().getNombre() != null)
+                    ? prestamo.getSocio().getNombre().toLowerCase(LOCALE_CL) : "";
+
+            return codigo.contains(textoBusqueda) || titulo.contains(textoBusqueda) || socio.contains(textoBusqueda);
+        });
+
+        actualizarResumen();
+    }
+
+    private Prestamo obtenerPrestamoSeleccionado() {
+        Prestamo seleccionado = tblPrestamos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Selecciona un préstamo en la tabla primero.");
+            return null;
+        }
+        return seleccionado;
+    }
+
+    private void abrirModal(String rutaFxml, String titulo, Prestamo prestamoAEditar) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
+            Parent root = loader.load();
+
+            // Si tu controlador de formulario necesita el repositorio o el préstamo a editar,
+            // puedes pasárselos aquí obteniendo el controlador con loader.getController():
+            Object controller = loader.getController();
+            if (controller instanceof FormularioPrestamoController) {
+                FormularioPrestamoController formCtrl = (FormularioPrestamoController) controller;
+                formCtrl.setPrestamoRepository(prestamoRepository);
+                if (prestamoAEditar != null) {
+                    formCtrl.setPrestamoEditar(prestamoAEditar);
+                }
+            }
+
+            Stage stage = new Stage();
+            stage.setTitle(titulo);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+            mostrarAlerta("Error de navegación", "No se pudo abrir la ventana: " + titulo + "\n" + e.getMessage());
+        }
+    }
+
     private void actualizarResumen() {
-        //  actualizar contadores y totales formateados con LOCALE_CL
+        int totalPrestamos = listaFiltrada.size();
+        double totalPorCobrar = 0.0;
+
+        for (Prestamo p : listaFiltrada) {
+            totalPorCobrar += prestamoRepository.obtenerTotal(p, listaPrestamos);
+        }
+
+        lblTotalPrestamos.setText(String.valueOf(totalPrestamos));
+        lblTotalCobrar.setText(formatoMoneda.format(totalPorCobrar));
+    }
+
+    private void mostrarAlerta(String titulo, String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 
     private void mostrarMensaje(String mensaje) {
-        //  mostrar mensaje informativo o de error en la vista
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Biblioteca Municipal");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
-
 }
-

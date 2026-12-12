@@ -59,7 +59,7 @@ public class PrestamoTesis extends Prestamo{
 
     @Override
     public String getDetalle() {
-        return nivel + ", " + paginas + " páginas";
+        return "Nivel: " + nivel + " | " + "Paginas: " + paginas;
     }
 
     @Override

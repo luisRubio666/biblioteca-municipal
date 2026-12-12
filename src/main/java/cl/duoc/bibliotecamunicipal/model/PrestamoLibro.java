@@ -73,7 +73,7 @@ public class PrestamoLibro extends Prestamo implements Renovable{
 
     @Override
     public String getDetalle() {
-        return paginas + " paginas, " + genero  + " genero" ;
+        return "Paginas: " + paginas + "|" + "Genero Literairo: " + genero  ;
     }
 
     @Override

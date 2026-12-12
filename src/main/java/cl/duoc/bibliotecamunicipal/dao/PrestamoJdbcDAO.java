@@ -134,7 +134,7 @@ public class PrestamoJdbcDAO implements PrestamoDAO{
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudieron mostrar los prestamos existentes" +
-                    "  desde la base de datos ", e);
+                    "  desde la base de datos " + e.getMessage(), e);
         }
         return prestamos;
     }
@@ -223,7 +223,8 @@ public class PrestamoJdbcDAO implements PrestamoDAO{
         } catch (PersistenciaException e) {
             throw e;
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo actualizar el préstamo en la base de datos", e);
+            throw new PersistenciaException("No se pudo actualizar el préstamo" +
+                    " en la base de datos" + e.getMessage(), e);
         }
 
     }
@@ -244,7 +245,7 @@ public class PrestamoJdbcDAO implements PrestamoDAO{
         } catch (PersistenciaException e) {
             throw e;
         } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo eliminar el préstamo en la base de datos ", e);
+            throw new PersistenciaException("No se pudo eliminar el préstamo en la base de datos " + e.getMessage(), e);
         }
 
     }
@@ -266,7 +267,7 @@ public class PrestamoJdbcDAO implements PrestamoDAO{
                 }
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al buscar préstamos por RUT: ", e);
+            throw new PersistenciaException("Error al buscar préstamos por RUT: " + e.getMessage(), e);
         }
 
         return prestamos;
