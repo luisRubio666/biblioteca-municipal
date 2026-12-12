@@ -1,13 +1,10 @@
 package cl.duoc.bibliotecamunicipal.controller;
 
-import cl.duoc.bibliotecamunicipal.dao.PersistenciaException;
 import cl.duoc.bibliotecamunicipal.dao.PrestamoDAO;
-// TODO: Importa tu implementación real del DAO, por ejemplo:
-// import cl.duoc.bibliotecamunicipal.dao.PrestamoDAOImpl;
 import cl.duoc.bibliotecamunicipal.dao.PrestamoJdbcDAO;
 import cl.duoc.bibliotecamunicipal.model.Prestamo;
 import cl.duoc.bibliotecamunicipal.repository.PrestamoRepository;
-import javafx.beans.property.SimpleDoubleProperty;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -30,19 +27,13 @@ import java.util.Locale;
 
 public class PrincipalController {
 
-    @FXML private Button btnAvanzarEstado;
-    @FXML private Button btnEditar;
-    @FXML private Button btnEliminar;
-    @FXML private Button btnRegistrarPrestamo;
-    @FXML private Button btnRegistrarSocio;
-    @FXML private Button btnRenovar;
     @FXML private ComboBox<String> cmbFiltrarTipo;
 
     @FXML private TableColumn<Prestamo, String> colCodigo;
-    @FXML private TableColumn<Prestamo, Double> colCosto;
+    @FXML private TableColumn<Prestamo, String> colCosto;
     @FXML private TableColumn<Prestamo, String> colFechaPrestamo;
     @FXML private TableColumn<Prestamo, String> colEstado;
-    @FXML private TableColumn<Prestamo, Double> colMulta;
+    @FXML private TableColumn<Prestamo, String> colMulta;
     @FXML private TableColumn<Prestamo, String> colNombreSocio;
     @FXML private TableColumn<Prestamo, String> colTipo;
     @FXML private TableColumn<Prestamo, String> colTitulo;
@@ -76,6 +67,25 @@ public class PrincipalController {
         tblPrestamos.setItems(listaFiltrada);
         configurarFiltros();
         cargarPrestamos();
+        tblPrestamos.setRowFactory(tabla -> new TableRow<Prestamo>() {
+            @Override
+            protected void updateItem(Prestamo prestamo, boolean vacia) {
+                super.updateItem(prestamo, vacia);
+                getStyleClass().removeAll("fila-solicitado", "fila-prestado", "fila-devuelto");
+                if (!vacia && prestamo != null) {
+                    if ("Solicitado".equals(prestamo.getEstado())) {
+                        getStyleClass().add("fila-solicitado");
+                    } else if ("Prestado".equals(prestamo.getEstado())) {
+                        getStyleClass().add("fila-prestado");
+
+                    } else if ("Atrasado".equals(prestamo.getEstado())) {
+                        getStyleClass().add("fila-atrasado");
+                    }else {
+                        getStyleClass().add("fila-devuelto");
+                    }
+                }
+            }
+        });
     }
 
     // --- Acciones de navegación y operaciones ---
@@ -160,7 +170,6 @@ public class PrincipalController {
         }
     }
 
-    // --- Métodos de apoyo ---
 
     private void configurarColumnas() {
         DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -174,22 +183,20 @@ public class PrincipalController {
         });
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
-        // Manejo seguro de nombreSocio (por si está en el objeto Socio o directo en Prestamo)
         colNombreSocio.setCellValueFactory(cellData -> {
             Prestamo p = cellData.getValue();
             String nombre = (p.getSocio() != null) ? p.getSocio().getNombre() : "";
             return new SimpleStringProperty(nombre);
         });
 
-        // Cálculo dinámico usando las reglas de descuento (R4) del repositorio
         colCosto.setCellValueFactory(cellData -> {
-            double costo = prestamoRepository.obtenerCosto(cellData.getValue(), listaPrestamos);
-            return new SimpleDoubleProperty(costo).asObject();
+            double total = prestamoRepository.obtenerTotal(cellData.getValue(), listaPrestamos);
+            return new SimpleStringProperty(formatoMoneda.format(total));
         });
 
         colMulta.setCellValueFactory(cellData -> {
             double multa = cellData.getValue().calcularMulta();
-            return new SimpleDoubleProperty(multa).asObject();
+            return new SimpleStringProperty(formatoMoneda.format(multa));
         });
 
         colTotal.setCellValueFactory(cellData -> {
@@ -260,9 +267,6 @@ public class PrincipalController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
             Parent root = loader.load();
-
-            // Si tu controlador de formulario necesita el repositorio o el préstamo a editar,
-            // puedes pasárselos aquí obteniendo el controlador con loader.getController():
             Object controller = loader.getController();
             if (controller instanceof FormularioPrestamoController) {
                 FormularioPrestamoController formCtrl = (FormularioPrestamoController) controller;

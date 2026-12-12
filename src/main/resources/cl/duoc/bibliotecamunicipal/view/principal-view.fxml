@@ -13,29 +13,29 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.bibliotecamunicipal.controller.PrincipalController">
+<BorderPane minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1024.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.bibliotecamunicipal.controller.PrincipalController">
    <top>
       <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
          </padding>
          <children>
-            <Label text="Control de Préstamos - Biblioteca Municipal">
+            <Label styleClass="titulo" text="Control de Préstamos - Biblioteca Municipal">
                <font>
                   <Font name="System Bold Italic" size="18.0" />
                </font>
             </Label>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
                <children>
-                  <Label text="Préstamos registrados:">
+                  <Label styleClass="indicador" text="Préstamos registrados:">
                      <font>
                         <Font size="15.0" />
                      </font></Label>
-                  <Label fx:id="lblTotalPrestamos" text="0">
+                  <Label fx:id="lblTotalPrestamos" styleClass="indicador-valor" text="0">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font></Label>
-                  <Label text="Total a cobrar:">
+                  <Label styleClass="indicador" text="Total a cobrar:">
                      <HBox.margin>
                         <Insets left="60.0" />
                      </HBox.margin>
@@ -43,7 +43,7 @@
                         <Font size="15.0" />
                      </font>
                   </Label>
-                  <Label fx:id="lblTotalCobrar" text="0">
+                  <Label fx:id="lblTotalCobrar" styleClass="indicador-valor" text="0">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font></Label>
@@ -51,7 +51,7 @@
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="12.0">
                <children>
-                  <TextField fx:id="txtBuscar" minWidth="160.0" prefWidth="250.0" promptText="Buscar por codigo o nombre socio" HBox.hgrow="ALWAYS">
+                  <TextField fx:id="txtBuscar" minWidth="160.0" prefWidth="250.0" promptText="Buscar por codigo o nombre de socio" HBox.hgrow="ALWAYS">
                      <HBox.margin>
                         <Insets right="30.0" />
                      </HBox.margin>
@@ -66,8 +66,8 @@
       <TableView fx:id="tblPrestamos" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <columns>
           <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
-          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
-            <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Titulo" />
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código" />
+            <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Título" />
            <TableColumn fx:id="colFechaPrestamo" prefWidth="120.0" text="Fecha préstamo" />
             <TableColumn fx:id="colNombreSocio" prefWidth="75.0" text="Nombre socio" />
             <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
@@ -85,9 +85,9 @@
          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
             <children>
                <Button fx:id="btnRegistrarPrestamo" mnemonicParsing="false" onAction="#onRegistrarPrestamo" text="Registrar prestamo" />
-               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" onAction="#onRegistrarSocio" text="Registrar socio" />
+               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" onAction="#onRegistrarSocio" text="Gestión de socios" />
                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" prefWidth="100.0" text="Editar" />
-               <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" prefWidth="100.0" text="Eliminar" />
+               <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" prefWidth="100.0" styleClass="boton-peligro" text="Eliminar" />
                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
                <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" prefWidth="110.0" text="Avanzar estado" />
                <Button fx:id="btnRenovar" mnemonicParsing="false" onAction="#onRenovar" prefWidth="100.0" text="Renovar" />
