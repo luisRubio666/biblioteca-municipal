@@ -8,6 +8,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class PrincipalController {
 
@@ -22,6 +28,7 @@ public class PrincipalController {
 
     @FXML
     private Button btnRegistrarPrestamo;
+
 
     @FXML
     private Button btnRegistrarSocio;
@@ -85,8 +92,21 @@ public class PrincipalController {
 
     @FXML
     private void onRegistrarSocio() {
-        //  abrir vista formulario-socio
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/bibliotecamunicipal/view/formulario-socio-view.fxml"));
+            Parent root = loader.load();
+
+            Stage modal = new Stage();
+            modal.setTitle("Registrar Nuevo Socio");
+            modal.initModality(Modality.APPLICATION_MODAL);
+            modal.initOwner(btnRegistrarSocio.getScene().getWindow());
+            modal.setScene(new Scene(root));
+            modal.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 
     @FXML
     private void onEditar() {
