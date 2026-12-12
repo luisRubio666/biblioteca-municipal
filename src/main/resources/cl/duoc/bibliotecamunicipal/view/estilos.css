@@ -1,0 +1,145 @@
+
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F6F1E7;
+}
+
+.label {
+    -fx-text-fill: #2B2B2B;
+}
+
+/* ---------- Títulos e indicadores ---------- */
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2F5D50;
+}
+
+.indicador {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6B6B6B;
+}
+
+.indicador-valor {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2F5D50;
+}
+
+/* ---------- Paneles (formularios) ---------- */
+
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #C9BFA8;
+    -fx-border-radius: 8;
+    -fx-padding: 12;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+    -fx-background-color: #2F5D50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #3F7A69;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 6, 0, 0, 2);
+}
+
+.button:pressed {
+    -fx-background-color: #234A40;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.boton-peligro {
+    -fx-background-color: #A63D40;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #C24F52;
+}
+
+.boton-peligro:pressed {
+    -fx-background-color: #86302F;
+}
+
+/* ---------- Campos de texto y selectores ---------- */
+
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #C9BFA8;
+    -fx-border-radius: 6;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #C9A227;
+}
+
+/* ---------- Tabla ---------- */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #C9BFA8;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #2F5D50;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 4 8 4 8;
+}
+
+/* Color de cada fila según el estado del préstamo */
+
+.table-row-cell.fila-solicitado {
+    -fx-background-color: #FFF1C2;
+}
+
+.table-row-cell.fila-prestado {
+    -fx-background-color: #CFE5F7;
+}
+
+.table-row-cell.fila-atrasado {
+    -fx-background-color: #F7D4D6;
+}
+.table-row-cell.fila-devuelto {
+    -fx-background-color: #D9EBD3;
+}
+
+.table-row-cell.fila-devuelto .table-cell {
+    -fx-text-fill: #6B6B6B;
+}
+
+/* La selección va al final para que tenga prioridad sobre el color de estado */
+
+.table-row-cell:selected {
+    -fx-background-color: #9CC5B8;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1F2D28;
+}

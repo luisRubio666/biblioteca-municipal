@@ -54,6 +54,36 @@ public class Socio {
 
     @Override
     public String toString() {
-        return rut + " - " + nombre;
+        return formatearRut(this.rut) + " - " + this.nombre;
+    }
+
+    public String getRutFormateado() {
+        return formatearRut(this.rut);
+    }
+
+    public static String formatearRut(String rut) {
+        if (rut == null || rut.trim().isEmpty()) {
+            return "";
+        }
+
+        String limpio = rut.replaceAll("[^0-9kK]", "").toUpperCase();
+        if (limpio.length() < 2) {
+            return limpio;
+        }
+
+        String cuerpo = limpio.substring(0, limpio.length() - 1);
+        String dv = limpio.substring(limpio.length() - 1);
+        StringBuilder cuerpoFormateado = new StringBuilder();
+        int contador = 0;
+        for (int i = cuerpo.length() - 1; i >= 0; i--) {
+            cuerpoFormateado.insert(0, cuerpo.charAt(i));
+            contador++;
+            if (contador == 3 && i > 0) {
+                cuerpoFormateado.insert(0, ".");
+                contador = 0;
+            }
+        }
+
+        return cuerpoFormateado + "-" + dv;
     }
 }

@@ -11,14 +11,12 @@ import java.util.Collections;
 import java.util.List;
 
 public class PrestamoRepository {
-
-    // --- Reglas de negocio ---
-    public static final int MAX_PRESTAMOS_POR_SOCIO = 5;        // R2
-    public static final int CAPACIDAD_LIBROS = 20;              // R3
-    public static final int CAPACIDAD_REVISTAS = 10;            // R3
-    public static final int CAPACIDAD_TESIS = 5;                // R3
-    public static final int DESCUENTO_DESDE_PRESTAMOS = 3;      // R4
-    public static final double PORCENTAJE_DESCUENTO = 10.0;     // R4
+    public static final int MAX_PRESTAMOS_POR_SOCIO = 5;
+    public static final int CAPACIDAD_LIBROS = 20;
+    public static final int CAPACIDAD_REVISTAS = 10;
+    public static final int CAPACIDAD_TESIS = 5;
+    public static final int DESCUENTO_DESDE_PRESTAMOS = 3;
+    public static final double PORCENTAJE_DESCUENTO = 10.0;
 
     private final PrestamoDAO prestamoDAO;
 
@@ -28,8 +26,6 @@ public class PrestamoRepository {
         }
         this.prestamoDAO = prestamoDAO;
     }
-
-    // --- Operaciones básicas ---
 
     public void registrarPrestamo(Prestamo prestamo) throws PersistenciaException {
         if (prestamo == null) {
@@ -49,13 +45,11 @@ public class PrestamoRepository {
 
         List<Prestamo> existentes = listarTodos();
 
-        // R2: límite de préstamos por socio (cuenta todos, sin importar su estado)
         if (contarPorSocio(prestamo.getSocio().getRut(), existentes) >= MAX_PRESTAMOS_POR_SOCIO) {
             throw new IllegalStateException("El socio ya tiene " + MAX_PRESTAMOS_POR_SOCIO
                     + " préstamos registrados; no se puede registrar otro.");
         }
 
-        // R3: capacidad por tipo (no cuenta los devueltos)
         int capacidad = capacidadDelTipo(prestamo.getTipo());
         if (contarActivosPorTipo(prestamo.getTipo(), existentes) >= capacidad) {
             throw new IllegalStateException("Se alcanzó la capacidad de préstamos de tipo "
@@ -77,13 +71,6 @@ public class PrestamoRepository {
         return lista != null ? lista : Collections.emptyList();
     }
 
-    public List<Prestamo> buscarPorSocio(String rut) throws PersistenciaException {
-        if (rut == null || rut.trim().isEmpty()) {
-            return Collections.emptyList();
-        }
-        return prestamoDAO.buscarPorSocio(rut.trim());
-    }
-
     public void actualizarPrestamo(Prestamo prestamo) throws PersistenciaException {
         if (prestamo == null) {
             throw new IllegalArgumentException("El préstamo es obligatorio.");
@@ -93,7 +80,6 @@ public class PrestamoRepository {
             throw new IllegalArgumentException("No se encontró un préstamo con el código "
                     + prestamo.getCodigo() + ".");
         }
-        // R1: un préstamo devuelto no se edita
         if (existente.isEstadoFinal()) {
             throw new IllegalStateException("Un préstamo devuelto no puede editarse ni eliminarse.");
         }
@@ -108,21 +94,19 @@ public class PrestamoRepository {
         if (existente == null) {
             throw new IllegalArgumentException("No se encontró un préstamo con el código " + codigo + ".");
         }
-        // R1: un préstamo devuelto no se elimina
         if (existente.isEstadoFinal()) {
             throw new IllegalStateException("Un préstamo devuelto no puede editarse ni eliminarse.");
         }
         prestamoDAO.eliminar(existente.getCodigo());
     }
 
-    // --- Cambios de estado y renovación ---
 
     public void avanzarEstado(String codigo) throws PersistenciaException {
         Prestamo prestamo = buscarPorCodigo(codigo);
         if (prestamo == null) {
             throw new IllegalArgumentException("No se encontró el préstamo con código " + codigo + ".");
         }
-        prestamo.avanzarEstado();          // R1: lanza IllegalStateException si ya está devuelto
+        prestamo.avanzarEstado();
         prestamoDAO.actualizar(prestamo);
     }
 
@@ -146,8 +130,6 @@ public class PrestamoRepository {
         renovable.renovar();               // el modelo valida el máximo de renovaciones
         prestamoDAO.actualizar(prestamo);
     }
-
-    // --- Costos (R4) ---
 
     public int contarPorSocio(String rut, List<Prestamo> prestamos) {
         if (rut == null || prestamos == null) {
@@ -180,8 +162,6 @@ public class PrestamoRepository {
         }
         return obtenerCosto(prestamo, prestamos) + prestamo.calcularMulta();
     }
-
-    // --- Apoyo para R3 ---
 
     private int contarActivosPorTipo(String tipo, List<Prestamo> prestamos) {
         if (tipo == null || prestamos == null) {

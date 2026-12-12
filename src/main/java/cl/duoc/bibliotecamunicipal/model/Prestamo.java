@@ -15,7 +15,7 @@ public abstract class Prestamo {
     private String estado;
     private Socio socio;
 
-    public static final List<String> ESTADOS = List.of("Solicitado", "Prestado", "Devuelto");
+    public static final List<String> ESTADOS = List.of("Solicitado", "Prestado", "Atrasado", "Devuelto");
     public static final int DIAS_INICIALES_MAXIMOS = 30;
     public static final int DIAS_MAXIMOS = 60;
 
@@ -87,6 +87,11 @@ public abstract class Prestamo {
         if (estado == null || !ESTADOS.contains(estado)) {
             throw new IllegalArgumentException(
                     "Estado inválido. Debe ser uno de: " + ESTADOS
+            );
+        }
+        if ("Atrasado".equals(estado) && this.fechaPrestamo != null && getDiasAtraso() == 0) {
+            throw new IllegalArgumentException(
+                    "Un préstamo vigente o renovado sin días de atraso no puede marcarse como Atrasado."
             );
         }
         this.estado = estado;
@@ -176,7 +181,7 @@ public abstract class Prestamo {
     }
 
     public int getDiasAtraso() {
-        if (estado.equals(ESTADOS.get(0))) {      // Solicitado: aún no se entrega
+        if ("Solicitado".equals(this.estado)) {
             return 0;
         }
         LocalDate fin = (fechaDevolucion != null) ? fechaDevolucion : LocalDate.now();

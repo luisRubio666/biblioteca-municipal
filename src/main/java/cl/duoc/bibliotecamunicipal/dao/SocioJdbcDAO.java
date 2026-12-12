@@ -24,7 +24,7 @@ public class SocioJdbcDAO implements SocioDAO {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al guardar el socio en la base de datos: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al guardar el socio en la base de datos ", e);
         }
     }
 
@@ -49,7 +49,7 @@ public class SocioJdbcDAO implements SocioDAO {
             return null;
 
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al buscar el socio por RUT: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al buscar el socio por RUT ", e);
         }
     }
 
@@ -73,7 +73,7 @@ public class SocioJdbcDAO implements SocioDAO {
             return socios;
 
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al listar los socios: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al listar los socios ", e);
         }
     }
 
@@ -97,7 +97,7 @@ public class SocioJdbcDAO implements SocioDAO {
             }
 
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al actualizar el socio en la base de datos: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al actualizar el socio en la base de datos: ", e);
         }
     }
 
@@ -119,7 +119,7 @@ public class SocioJdbcDAO implements SocioDAO {
             }
 
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar el socio en la base de datos: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al eliminar el socio en la base de datos: ", e);
         }
     }
 }

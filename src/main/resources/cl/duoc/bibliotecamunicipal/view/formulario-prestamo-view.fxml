@@ -1,109 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="14.0" prefWidth="520.0"
-      xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.bibliotecamunicipal.controller.FormularioPrestamoController">
+<VBox prefWidth="520.0" spacing="14.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.bibliotecamunicipal.controller.FormularioPrestamoController">
     <padding>
-        <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+        <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
     </padding>
 
-    <Label fx:id="lblTituloFormulario" text="Registrar Nuevo Préstamo"
-           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Label fx:id="lblTituloFormulario" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Registrar Nuevo Préstamo" />
 
     <!-- Datos generales del préstamo -->
     <GridPane hgap="10.0" vgap="10.0">
         <columnConstraints>
-            <ColumnConstraints minWidth="130.0" prefWidth="140.0"/>
-            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
         </columnConstraints>
 
-        <Label text="Tipo de material:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo..." maxWidth="Infinity"
-                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Tipo de material:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione tipo..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-        <Label text="Código:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtCodigo" promptText="Ej: PR-001"
-                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtCodigo" promptText="Ej: PR-001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-        <Label text="Título:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtTitulo" promptText="Título del material"
-                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtTitulo" promptText="Título del material" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-        <Label text="Año publicación:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtAnio" promptText="Ej: 2024"
-                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Año publicación:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtAnio" promptText="Ej: 2024" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-        <Label text="Días de préstamo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtDias" promptText="Ej: 7"
-                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Días de préstamo:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="txtDias" promptText="Ej: 7" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-        <Label text="Socio:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <HBox spacing="8.0" GridPane.rowIndex="5" GridPane.columnIndex="1">
-            <ComboBox fx:id="cmbSocio" promptText="Seleccione socio..." maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-            <Button fx:id="btnNuevoSocio" text="+ Nuevo" onAction="#onNuevoSocio"/>
+        <Label text="Socio:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <ComboBox fx:id="cmbSocio" maxWidth="Infinity" promptText="Seleccione socio..." HBox.hgrow="ALWAYS" />
         </HBox>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
 
     <!-- Panel específico: Libro -->
-    <TitledPane fx:id="panelLibro" text="Datos de Libro" collapsible="false" disable="true">
+    <TitledPane fx:id="panelLibro" collapsible="false" disable="true" text="Datos de Libro">
         <GridPane hgap="10.0" vgap="8.0">
             <columnConstraints>
-                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
-                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
             </columnConstraints>
-            <Label text="N° de páginas:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtLibroPaginas" promptText="Ej: 320"
-                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="N° de páginas:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtLibroPaginas" promptText="Ej: 320" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-            <Label text="Género:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <ComboBox fx:id="cmbLibroGenero" promptText="Seleccione género..." maxWidth="Infinity"
-                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Género:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbLibroGenero" maxWidth="Infinity" promptText="Seleccione género..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
     </TitledPane>
 
     <!-- Panel específico: Revista -->
-    <TitledPane fx:id="panelRevista" text="Datos de Revista" collapsible="false" disable="true">
+    <TitledPane fx:id="panelRevista" collapsible="false" disable="true" text="Datos de Revista">
         <GridPane hgap="10.0" vgap="8.0">
             <columnConstraints>
-                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
-                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
             </columnConstraints>
-            <Label text="N° de edición:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtRevistaEdicion" promptText="Ej: 45"
-                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="N° de edición:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtRevistaEdicion" promptText="Ej: 45" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-            <Label text="Periodicidad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <ComboBox fx:id="cmbRevistaPeriodicidad" promptText="Seleccione periodicidad..." maxWidth="Infinity"
-                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Periodicidad:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbRevistaPeriodicidad" maxWidth="Infinity" promptText="Seleccione periodicidad..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
     </TitledPane>
 
     <!-- Panel específico: Tesis -->
-    <TitledPane fx:id="panelTesis" text="Datos de Tesis" collapsible="false" disable="true">
+    <TitledPane fx:id="panelTesis" collapsible="false" disable="true" text="Datos de Tesis">
         <GridPane hgap="10.0" vgap="8.0">
             <columnConstraints>
-                <ColumnConstraints minWidth="120.0" prefWidth="130.0"/>
-                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
             </columnConstraints>
-            <Label text="Nivel académico:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <ComboBox fx:id="cmbTesisNivel" promptText="Seleccione nivel..." maxWidth="Infinity"
-                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Nivel académico:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbTesisNivel" maxWidth="Infinity" promptText="Seleccione nivel..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-            <Label text="N° de páginas:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-            <TextField fx:id="txtTesisPaginas" promptText="Ej: 150"
-                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="N° de páginas:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtTesisPaginas" promptText="Ej: 150" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
         </GridPane>
     </TitledPane>
 
     <!-- Botones de acción -->
-    <HBox spacing="10.0" alignment="CENTER_RIGHT">
-        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" prefWidth="95.0"/>
-        <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" defaultButton="true" prefWidth="95.0"
-                style="-fx-font-weight: bold;"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnCancelar" onAction="#onCancelar" prefWidth="95.0" text="Cancelar" />
+        <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" prefWidth="95.0" style="-fx-font-weight: bold;" text="Guardar" />
     </HBox>
 </VBox>

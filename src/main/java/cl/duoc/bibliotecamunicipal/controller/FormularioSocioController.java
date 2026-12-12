@@ -65,7 +65,7 @@ public class FormularioSocioController {
 
     @FXML
     public void initialize() {
-        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rutFormateado"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
 
