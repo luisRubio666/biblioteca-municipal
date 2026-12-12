@@ -90,9 +90,8 @@ public abstract class Prestamo {
             );
         }
         if ("Atrasado".equals(estado) && this.fechaPrestamo != null && getDiasAtraso() == 0) {
-            throw new IllegalArgumentException(
-                    "Un préstamo vigente o renovado sin días de atraso no puede marcarse como Atrasado."
-            );
+            this.estado = "Prestado";
+            return;
         }
         this.estado = estado;
     }
@@ -165,13 +164,14 @@ public abstract class Prestamo {
 
     public void avanzarEstado() {
         if (isEstadoFinal()) {
-            throw new IllegalStateException("Un préstamo devuelto no puede avanzar de estado.");
+            throw new IllegalStateException("El préstamo ya está en estado Devuelto.");
         }
-        this.estado = ESTADOS.get(ESTADOS.indexOf(estado) + 1);
-        if (isEstadoFinal()) {
-            setFechaDevolucion(LocalDate.now());
+        if ("Prestado".equalsIgnoreCase(this.estado.trim()) && getDiasAtraso() == 0) {
+            setEstado("Devuelto");
+            return;
         }
-
+        int idx = ESTADOS.indexOf(this.estado);
+        setEstado(ESTADOS.get(idx + 1));
     }
 
     public abstract double calcularMulta();

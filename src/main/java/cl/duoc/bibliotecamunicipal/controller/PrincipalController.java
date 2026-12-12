@@ -149,8 +149,10 @@ public class PrincipalController {
             prestamoRepository.avanzarEstado(seleccionado.getCodigo());
             cargarPrestamos();
             mostrarMensaje("Estado del préstamo actualizado correctamente.");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            mostrarAlerta("Operación no permitida", e.getMessage());
         } catch (Exception e) {
-            mostrarAlerta("Error al avanzar estado", e.getMessage());
+            mostrarAlerta("Error del sistema", "No se pudo actualizar el estado del préstamo en la base de datos.");
         }
     }
 

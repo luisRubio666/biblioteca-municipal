@@ -65,8 +65,15 @@ public class SocioRepository {
         }
 
         List<Prestamo> prestamosSocio = prestamoDAO.buscarPorSocio(rut);
-        if (!prestamosSocio.isEmpty()) {
-            throw new IllegalStateException("No se puede eliminar el socio porque tiene historial de préstamos registrados.");
+        for (Prestamo p : prestamosSocio) {
+            if (!p.isEstadoFinal()) {
+                throw new IllegalStateException("No se puede eliminar el socio porque tiene préstamos activos o pendientes.");
+            }
+        }
+
+        // Eliminar sus préstamos ya devueltos para liberar la llave foránea en MySQL
+        for (Prestamo p : prestamosSocio) {
+            prestamoDAO.eliminar(p.getCodigo());
         }
 
         socioDAO.eliminar(rut);
