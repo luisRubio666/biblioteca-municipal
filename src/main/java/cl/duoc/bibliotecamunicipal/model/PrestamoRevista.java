@@ -89,7 +89,7 @@ public class PrestamoRevista extends Prestamo implements Renovable{
 
     @Override
     public String getDetalle() {
-        return "Edición " + numeroEdicion + ", " + periodicidad;
+        return "Edición " + numeroEdicion +  " | " + "Periodicidad" + periodicidad;
     }
 
     @Override

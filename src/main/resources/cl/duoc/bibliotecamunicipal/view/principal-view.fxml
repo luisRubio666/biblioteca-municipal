@@ -51,7 +51,7 @@
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="12.0">
                <children>
-                  <TextField fx:id="txtBuscar" minWidth="160.0" prefWidth="250.0" promptText="Buscar por codigo, rut o nombre socio" HBox.hgrow="ALWAYS">
+                  <TextField fx:id="txtBuscar" minWidth="160.0" prefWidth="250.0" promptText="Buscar por codigo o nombre socio" HBox.hgrow="ALWAYS">
                      <HBox.margin>
                         <Insets right="30.0" />
                      </HBox.margin>
@@ -68,7 +68,7 @@
           <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
           <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
             <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Titulo" />
-            <TableColumn fx:id="colDetalle" prefWidth="75.0" text="Detalle" />
+           <TableColumn fx:id="colFechaPrestamo" prefWidth="120.0" text="Fecha préstamo" />
             <TableColumn fx:id="colNombreSocio" prefWidth="75.0" text="Nombre socio" />
             <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
             <TableColumn fx:id="colCosto" prefWidth="75.0" text="Costo" />
@@ -84,13 +84,13 @@
       <VBox spacing="6.0">
          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
             <children>
-               <Button fx:id="btnRegistrarPrestamo" mnemonicParsing="false" text="Registrar prestamo" />
-               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" text="Registrar socio" />
-               <Button fx:id="btnEditar" mnemonicParsing="false" prefWidth="100.0" text="Editar" />
-               <Button fx:id="btnEliminar" mnemonicParsing="false" prefWidth="100.0" text="Eliminar" />
+               <Button fx:id="btnRegistrarPrestamo" mnemonicParsing="false" onAction="#onRegistrarPrestamo" text="Registrar prestamo" />
+               <Button fx:id="btnRegistrarSocio" mnemonicParsing="false" onAction="#onRegistrarSocio" text="Registrar socio" />
+               <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" prefWidth="100.0" text="Editar" />
+               <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" prefWidth="100.0" text="Eliminar" />
                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-               <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" prefWidth="110.0" text="Avanzar estado" />
-               <Button fx:id="btnRenovar" mnemonicParsing="false" prefWidth="100.0" text="Renovar" />
+               <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" prefWidth="110.0" text="Avanzar estado" />
+               <Button fx:id="btnRenovar" mnemonicParsing="false" onAction="#onRenovar" prefWidth="100.0" text="Renovar" />
             </children>
             <padding>
                <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
@@ -99,13 +99,6 @@
                <Insets left="10.0" right="10.0" top="12.0" />
             </BorderPane.margin>
          </HBox>
-         <Label fx:id="lblMensaje" text="Ingrese datos ">
-            <VBox.margin>
-               <Insets bottom="10.0" left="10.0" />
-            </VBox.margin>
-            <padding>
-               <Insets bottom="8.0" left="16.0" right="16.0" />
-            </padding></Label>
       </VBox>
 
    </bottom>
