@@ -202,7 +202,9 @@ public class PrincipalController {
         });
 
         colTotal.setCellValueFactory(cellData -> {
-            double total = prestamoRepository.obtenerTotal(cellData.getValue(), listaPrestamos);
+            double costo = prestamoRepository.obtenerTotal(cellData.getValue(), listaPrestamos);
+            double multa = cellData.getValue().calcularMulta();
+            double total = costo + multa;
             return new SimpleStringProperty(formatoMoneda.format(total));
         });
     }
