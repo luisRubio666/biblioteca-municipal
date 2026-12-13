@@ -1,38 +1,19 @@
 package cl.duoc.bibliotecamunicipal.controller;
 
-import cl.duoc.bibliotecamunicipal.dao.SocioDAO;
-import cl.duoc.bibliotecamunicipal.dao.SocioJdbcDAO;
-import cl.duoc.bibliotecamunicipal.model.Prestamo;
-import cl.duoc.bibliotecamunicipal.model.PrestamoLibro;
-import cl.duoc.bibliotecamunicipal.model.PrestamoRevista;
-import cl.duoc.bibliotecamunicipal.model.PrestamoTesis;
-import cl.duoc.bibliotecamunicipal.model.Socio;
+import cl.duoc.bibliotecamunicipal.model.*;
 import cl.duoc.bibliotecamunicipal.repository.PrestamoRepository;
 import cl.duoc.bibliotecamunicipal.repository.SocioRepository;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TitledPane;
-import javafx.stage.Modality;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
 public class FormularioPrestamoController {
 
     @FXML private Button btnCancelar;
-    @FXML private Button btnGuardar;
-    @FXML private Button btnNuevoSocio;
-
     @FXML private ComboBox<String> cmbLibroGenero;
     @FXML private ComboBox<String> cmbRevistaPeriodicidad;
     @FXML private ComboBox<Socio> cmbSocio;
@@ -68,8 +49,6 @@ public class FormularioPrestamoController {
         actualizarPanelesPorTipo(null);
         cargarSocios();
     }
-
-    // --- Métodos llamados desde PrincipalController ---
 
     public void setPrestamoRepository(PrestamoRepository prestamoRepository) {
         this.prestamoRepository = prestamoRepository;
@@ -112,27 +91,6 @@ public class FormularioPrestamoController {
         }
     }
 
-    // --- Acciones de navegación y operaciones ---
-
-    @FXML
-    private void onNuevoSocio() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/bibliotecamunicipal/view/formulario-socio.fxml"));
-            Parent root = loader.load();
-
-            Stage modal = new Stage();
-            modal.setTitle("Nuevo Socio");
-            modal.initModality(Modality.APPLICATION_MODAL);
-            modal.initOwner(btnNuevoSocio.getScene().getWindow());
-            modal.setScene(new Scene(root));
-            modal.showAndWait();
-
-            cargarSocios();
-        } catch (IOException e) {
-            mostrarAlerta("Error de navegación", "Error al abrir vista de socio: " + e.getMessage());
-        }
-    }
-
     @FXML
     private void onGuardar() {
         if (!validarFormulario()) {
@@ -165,7 +123,6 @@ public class FormularioPrestamoController {
         cerrarVentana();
     }
 
-    // --- Construcción y validación ---
 
     private Prestamo construirPrestamoDesdeFormulario() {
         String codigo = txtCodigo.getText().trim();
@@ -174,9 +131,6 @@ public class FormularioPrestamoController {
         int diasPrestamo = Integer.parseInt(txtDias.getText().trim());
         Socio socio = cmbSocio.getValue();
         String tipo = cmbTipo.getValue();
-
-        // Si es nuevo, usa fecha actual, estado "Prestado" y 0 renovaciones.
-        // Si se está editando, conserva los valores originales del préstamo.
         LocalDate fechaPrestamo = (prestamoEditar != null) ? prestamoEditar.getFechaPrestamo() : LocalDate.now();
         String estado = (prestamoEditar != null) ? prestamoEditar.getEstado() : "Prestado";
 

@@ -88,8 +88,6 @@ public class PrincipalController {
         });
     }
 
-    // --- Acciones de navegación y operaciones ---
-
     @FXML
     private void onRegistrarPrestamo() {
         abrirModal("/cl/duoc/bibliotecamunicipal/view/formulario-prestamo-view.fxml", "Registrar Préstamo", null);
@@ -287,7 +285,7 @@ public class PrincipalController {
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
-            mostrarAlerta("Error de navegación", "No se pudo abrir la ventana: " + titulo + "\n" + e.getMessage());
+            mostrarAlerta("Error de navegación", "No se pudo abrir la ventana " );
         }
     }
 

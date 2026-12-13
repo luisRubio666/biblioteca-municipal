@@ -2,14 +2,11 @@ package cl.duoc.bibliotecamunicipal.dao;
 
 import cl.duoc.bibliotecamunicipal.conexion.ConexionBD;
 import cl.duoc.bibliotecamunicipal.model.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.sql.Date;
 
 public class PrestamoJdbcDAO implements PrestamoDAO{
     private static final String SELECT_PRESTAMO =
